@@ -1,0 +1,22 @@
+/*
+  Footer.css — Styles for the footer
+*/
+
+.footer {
+  background-color: var(--color-bg-card);
+  border-top: 1px solid var(--color-border);
+  padding: 20px 0;
+  text-align: center;
+  margin-top: auto;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer p {
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+}

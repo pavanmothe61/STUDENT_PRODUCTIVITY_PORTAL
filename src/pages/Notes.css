@@ -1,0 +1,85 @@
+/*
+  Notes.css — Styles for the notes page
+*/
+
+/* Note form */
+.note-form {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.note-title-input {
+  width: 100%;
+  font-weight: 600;
+}
+
+.note-content-input {
+  width: 100%;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.note-form button {
+  align-self: flex-start;
+}
+
+/* Notes grid — masonry-like layout */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* Individual note card */
+.note-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.note-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.note-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.note-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.note-card-content {
+  font-size: 0.88rem;
+  color: var(--color-text-light);
+  line-height: 1.6;
+  white-space: pre-wrap; /* Preserves line breaks */
+}
+
+.note-card-date {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+  opacity: 0.7;
+  margin-top: auto;
+}
+
+/* Reuse empty state from Tasks */

@@ -1,0 +1,87 @@
+/*
+  Dashboard.css — Styles for the dashboard page
+*/
+
+/* Welcome section */
+.welcome-section {
+  margin-bottom: 32px;
+}
+
+.welcome-subtitle {
+  color: var(--color-text-light);
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+/* Statistics grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+/* Timer section */
+.timer-section {
+  margin-top: 20px;
+}
+
+.section-heading {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.timer-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Big timer display */
+.timer-display {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 4px;
+}
+
+/* Timer buttons */
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.timer-controls button {
+  padding: 10px 28px;
+  font-size: 0.95rem;
+}
+
+.btn-pause {
+  background-color: var(--color-warning) !important;
+}
+
+.btn-reset {
+  padding: 10px 28px !important;
+  font-size: 0.95rem !important;
+}
+
+.timer-hint {
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .timer-display {
+    font-size: 3rem;
+  }
+}

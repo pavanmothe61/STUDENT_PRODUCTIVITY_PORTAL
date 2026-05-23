@@ -1,0 +1,289 @@
+/*
+  Tasks.css — Styles for the task management page
+*/
+
+/* Task form */
+.task-form {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.task-form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.task-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.task-select {
+  width: 160px;
+}
+
+/* Filters */
+.task-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-select {
+  width: 160px;
+}
+
+/* Task count */
+.task-count {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  margin-bottom: 12px;
+}
+
+/* Task list */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Individual task item */
+.task-item {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.task-item:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Completed task styling */
+.task-completed {
+  opacity: 0.6;
+}
+
+.task-completed .task-title {
+  text-decoration: line-through;
+  color: var(--color-text-light);
+}
+
+/* Left side of task */
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+/* Checkbox */
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Task meta info row */
+.task-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Priority badges */
+.priority-badge {
+  font-size: 0.7rem;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.priority-high {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.priority-medium {
+  background-color: #fffbeb;
+  color: #d97706;
+}
+
+.priority-low {
+  background-color: #f0fdf4;
+  color: #16a34a;
+}
+
+/* Dark mode badges */
+[data-theme="dark"] .priority-high {
+  background-color: #3b1515;
+  color: #f87171;
+}
+
+[data-theme="dark"] .priority-medium {
+  background-color: #3b2f15;
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .priority-low {
+  background-color: #153b1e;
+  color: #4ade80;
+}
+
+/* Category badge */
+.category-badge {
+  font-size: 0.7rem;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* Date */
+.task-date {
+  font-size: 0.7rem;
+  color: var(--color-text-light);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--color-text-light);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .task-form-row {
+    flex-direction: column;
+  }
+
+  .task-select {
+    width: 100%;
+  }
+
+  .task-filters {
+    flex-direction: column;
+  }
+
+  .filter-select {
+    width: 100%;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+/* Time & Date Inputs */
+.time-row {
+  margin-top: 10px;
+  align-items: center;
+}
+
+.time-input {
+  flex: 1;
+  min-width: 100px;
+}
+
+.date-input {
+  min-width: 130px;
+}
+
+.time-separator {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.add-btn {
+  min-width: 120px;
+}
+
+/* Task Actions Grouping */
+.task-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Add to Calendar Button */
+.btn-calendar {
+  font-size: 0.75rem;
+  padding: 6px 12px;
+  background-color: #4285F4;
+  color: white;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-calendar:hover {
+  background-color: #3367d6;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Time Badge */
+.task-time-badge {
+  font-size: 0.7rem;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background-color: #e0e7ff;
+  color: #4338ca;
+  font-weight: 500;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+[data-theme="dark"] .task-time-badge {
+  background-color: #1e1b4b;
+  color: #818cf8;
+}

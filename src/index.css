@@ -1,0 +1,210 @@
+/*
+  ===================================================
+  INDEX.CSS — Global Styles & Theme Variables
+  ===================================================
+  PURPOSE:
+  This is the ROOT stylesheet for the entire app.
+  It defines CSS custom properties (variables) for
+  light and dark themes, plus global resets.
+
+  REACT CONCEPT: None directly — this is pure CSS.
+  But it supports the ThemeContext by defining
+  [data-theme="dark"] styles.
+
+  HOW THEMES WORK:
+  - We set CSS variables on :root for light mode
+  - We override them on [data-theme="dark"] for dark mode
+  - ThemeContext.jsx toggles the data-theme attribute
+    on the <body> element
+  ===================================================
+*/
+
+/* ---- Import Google Font for a modern look ---- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ===== LIGHT THEME (default) ===== */
+:root {
+  /* Main colors */
+  --color-primary: #6c63ff;
+  --color-primary-hover: #5a52d5;
+  --color-secondary: #f0efff;
+
+  /* Background colors */
+  --color-bg: #f5f7fb;
+  --color-bg-card: #ffffff;
+  --color-bg-input: #f0f2f5;
+
+  /* Text colors */
+  --color-text: #1e1e2f;
+  --color-text-light: #6b7280;
+  --color-text-inverse: #ffffff;
+
+  /* Utility colors */
+  --color-border: #e2e5e9;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 50px;
+
+  /* Transitions */
+  --transition: all 0.3s ease;
+}
+
+/* ===== DARK THEME ===== */
+/* When ThemeContext sets data-theme="dark" on <body>,
+   these variables override the light theme ones */
+[data-theme="dark"] {
+  --color-primary: #8b83ff;
+  --color-primary-hover: #6c63ff;
+  --color-secondary: #2a2a4a;
+
+  --color-bg: #13131a;
+  --color-bg-card: #1e1e2f;
+  --color-bg-input: #2a2a3d;
+
+  --color-text: #e4e4ef;
+  --color-text-light: #9ca3af;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #2e2e45;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== GLOBAL RESET ===== */
+/* Remove default browser margins/padding and set
+   consistent box-sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BASE BODY STYLES ===== */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  transition: var(--transition);
+  min-height: 100vh;
+}
+
+/* ===== LINKS ===== */
+a {
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+/* ===== BUTTONS ===== */
+/* Base button style — individual components add more */
+button {
+  cursor: pointer;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+/* ===== INPUTS ===== */
+input,
+textarea,
+select {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  background-color: var(--color-bg-input);
+  color: var(--color-text);
+  transition: var(--transition);
+  outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}
+
+/* ===== SCROLLBAR (Optional polish) ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-light);
+}
+
+/* ===== UTILITY CLASSES ===== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.page {
+  min-height: calc(100vh - 140px);
+  padding: 30px 20px;
+}
+
+.page-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--color-text);
+}
+
+/* Primary button style */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Danger button */
+.btn-danger {
+  background-color: var(--color-danger);
+  color: white;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 0.8rem;
+  border: none;
+}
+
+.btn-danger:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
